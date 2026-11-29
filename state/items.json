@@ -15,7 +15,7 @@
   "https://action.nrdc.org/letter/3928-tell-epa-replace-every-lead-pipe-041025": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": "2025-04-10",
    "source": "NRDC",
@@ -27,7 +27,7 @@
   "https://action.nrdc.org/letter/3970-public-lands-042525": {
    "cause": "Environment",
    "first_seen": "2026-11-24",
-   "listed": false,
+   "listed": true,
    "nj": false,
    "posted": "2025-04-25",
    "source": "NRDC",
@@ -1367,5 +1367,5 @@
   "humane": 11,
   "nrdc": 17
  },
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
