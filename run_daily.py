@@ -52,10 +52,17 @@ def main():
         info += " pushed=yes"
     else:
         info += " pushed=no-change"
-    beat("success" if b.returncode == 0 else "partial", info)
+    status = "success" if b.returncode == 0 else "partial"
+    beat(status, info)
     # email digest leg: its own heartbeat (petition-digest); stages unless its
-    # local config authorizes a send; never changes this run's page status
-    run(sys.executable, "digest.py")
+    # local config authorizes a send; never changes this run's page status.
+    # Its exit code is added to this beat's details so a digest failure is
+    # visible here too (0 = ok, staged, nothing new or not due).
+    try:
+        drc = run(sys.executable, "digest.py").returncode
+    except Exception as e:  # a hang or a missing interpreter must not undo the page beat
+        drc = type(e).__name__
+    beat(status, f"{info} digest_rc={drc}")
     return 0 if b.returncode == 0 else 2
 
 

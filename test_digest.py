@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import digest  # noqa: E402
 
 FAILS = []
+# fixed dates below; the "no --today later than the real date" guard is tested in test_digest_safety.py
+digest._real_today = lambda: digest.date(2099, 1, 1)
 
 
 def check(name, cond):
