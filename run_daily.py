@@ -53,6 +53,9 @@ def main():
     else:
         info += " pushed=no-change"
     beat("success" if b.returncode == 0 else "partial", info)
+    # email digest leg: its own heartbeat (petition-digest); stages unless its
+    # local config authorizes a send; never changes this run's page status
+    run(sys.executable, "digest.py")
     return 0 if b.returncode == 0 else 2
 
 
