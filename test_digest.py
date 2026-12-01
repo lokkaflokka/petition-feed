@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as d:
     check("1c nothing sent", SENT == [])
     cur = json.loads((Path(d) / "cursor.json").read_text())
     check("1d staging does not advance cursor", "recent" not in cur["sent"] and cur["last_sent"] is None)
-    check("1e beat success staged", "mode=staged" in (Path(d) / "beat").read_text())
+    check("1e stage-only writes no heartbeat", not (Path(d) / "beat").exists())
 
 # 2. grant present, daily: sends, advances cursor; second run same day says nothing-new
 with tempfile.TemporaryDirectory() as d:
@@ -75,6 +75,12 @@ with tempfile.TemporaryDirectory() as d:
     digest.main(args + ["--today", "2026-11-30"])
     rec = json.loads((Path(d) / "out" / "2026-11-30.json").read_text())
     check("3a send_ok false stages", SENT == [] and rec["why_staged"] == "send_ok-not-true")
+    check("3c send_ok false writes no heartbeat", not (Path(d) / "beat").exists())
+with tempfile.TemporaryDirectory() as d:
+    args = setup(d, [item("a", "2026-11-30")])
+    (Path(d) / "cfg.json").write_text("{not json")
+    rc = digest.main(args + ["--today", "2026-11-30"])
+    check("3d broken config: failed beat", rc == 1 and "status: failed" in (Path(d) / "beat").read_text())
 with tempfile.TemporaryDirectory() as d:
     args = setup(d, [item("a", "2026-11-30")], GRANT)
     digest.main(args + ["--today", "2026-11-30", "--no-send"])

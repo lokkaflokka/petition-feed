@@ -36,8 +36,10 @@ first digest is "what's new lately", not the whole page.
 Outbox (default ~/.local/state/petition-feed/outbox/): YYYY-MM-DD.html, .txt
 and .json for every run that had something to say, sent or staged.
 
-Heartbeat ~/.proactive-heartbeat/petition-digest: success (details say
-mode=staged|sent|nothing-new|not-due) or failed (send or config error).
+Heartbeat ~/.proactive-heartbeat/petition-digest, written ONLY when the leg is
+active (config send_ok true, or a config that cannot be read): success (details
+say mode=sent|nothing-new|not-due) or failed (send or config error). Stage-only
+runs write none, so no unscheduled beat reaches the system view.
 
 Usage:
   python3 digest.py [--today YYYY-MM-DD] [--config F] [--cursor F] [--outbox D]
@@ -242,7 +244,7 @@ SENDERS = {"gmail-hub": send_gmail_hub}
 
 # ------------------------------------------------------------------ main
 
-def beat(path, status, details):
+def _write_beat(path, status, details):
     path.parent.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
     path.write_text(f"timestamp: {ts}\nstatus: {status}\ncost_usd: 0\ndetails: {details}\n")
@@ -275,6 +277,23 @@ def main(argv=None):
     a = ap.parse_args(argv)
     today = date.fromisoformat(a.today) if a.today else datetime.now().astimezone().date()
     beat_p = Path(a.beat)
+
+    # The heartbeat is the production signal, so only an ACTIVE leg writes it:
+    # a config with send_ok true (or a config that exists but cannot be read,
+    # which means someone meant to activate). Stage-only runs write no beat, so
+    # nothing reaches the system view before a cadence is registered.
+    def _live():
+        try:
+            return json.loads(Path(a.config).read_text()).get("send_ok") is True
+        except FileNotFoundError:
+            return False
+        except Exception:
+            return True
+    live = _live()
+
+    def beat(path, status, details):
+        if live:
+            _write_beat(path, status, details)
 
     try:
         items = json.loads(Path(a.state).read_text())["items"]
