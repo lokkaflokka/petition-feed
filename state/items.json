@@ -376,7 +376,7 @@
   "https://earthjustice.org/action/ancient-trees-are-on-the-chopping-block": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "note": "4 days left",
    "posted": null,
@@ -638,7 +638,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "46 days left",
+   "note": "42 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -664,7 +664,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "21 days left",
+   "note": "17 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -716,7 +716,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "13 days left",
+   "note": "9 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -768,7 +768,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "18 days left",
+   "note": "14 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1363,9 +1363,9 @@
  "sources": {
   "aldf": 11,
   "aspca": 21,
-  "earth": 51,
+  "earth": 50,
   "humane": 11,
   "nrdc": 17
  },
- "updated": "2026-11-30"
+ "updated": "2026-12-01"
 }
