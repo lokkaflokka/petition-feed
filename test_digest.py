@@ -143,6 +143,48 @@ with tempfile.TemporaryDirectory() as d:
     digest.main(args + ["--today", "2026-11-30"])
     check("9e default is strict new-only", SENT == [])
 
+# 10. S1204: max_per_digest caps the whole email (new first, backlog fills the rest);
+#     the new-items heading names the PREVIOUS email's date, or says "Newly posted" on the first
+import re as _re
+with tempfile.TemporaryDirectory() as d:
+    its = [item(f"o{i}", posted=f"2026-0{1 + i % 9}-01") for i in range(6)]
+    for i, (_, v) in enumerate(its):  # distinct groups: the backlog takes at most 2 per group
+        v["source_key"] = f"g{i}"
+    its += [item("n1", "2026-11-30"), item("n2", "2026-11-30")]
+    args = setup(d, its, dict(GRANT, backlog_per_digest=5, max_per_digest=5))
+    SENT.clear()
+    digest.main(args + ["--today", "2026-11-30"])
+    n = len(_re.findall(r"^- T ", SENT[0][3], _re.M)) if SENT else -1
+    check("10a cap 5 with 2 new + 6 backlog: exactly 5 petitions", len(SENT) == 1 and n == 5)
+    check("10b subject counts 2 new + 3 more", SENT and SENT[0][1].startswith("2 new petitions + 3 more"))
+    check("10c first email never says 'since the last email'",
+          SENT and "since the last email" not in SENT[0][3] and "Newly posted" in SENT[0][3])
+    st = json.loads((Path(d) / "state.json").read_text())
+    st["items"].update(dict([item("n3", "2026-12-01")]))
+    (Path(d) / "state.json").write_text(json.dumps(st))
+    digest.main(args + ["--today", "2026-12-01"])
+    check("10d later email names the previous email's date",
+          len(SENT) == 2 and "New since the last email (Nov 30)" in SENT[1][3] and "(Dec 1)" not in SENT[1][3])
+    n2 = len(_re.findall(r"^- T ", SENT[1][3], _re.M)) if len(SENT) == 2 else -1
+    check("10e second email also capped at 5 (1 new + 3 backlog left)", n2 == 4)
+with tempfile.TemporaryDirectory() as d:
+    its = [item(f"n{i}", "2026-11-30") for i in range(7)] + [item("o1", posted="2026-01-01")]
+    args = setup(d, its, dict(GRANT, backlog_per_digest=5, max_per_digest=5))
+    SENT.clear()
+    digest.main(args + ["--today", "2026-11-30"])
+    n = len(_re.findall(r"^- T ", SENT[0][3], _re.M)) if SENT else -1
+    check("10f 7 new with cap 5: 5 new, no backlog, overflow waits", n == 5 and "T o1" not in SENT[0][3])
+    digest.main(args + ["--today", "2026-12-01"])
+    check("10g overflow goes next time, then the backlog fills",
+          len(SENT) == 2 and SENT[1][1].startswith("2 new petitions + 1 more"))
+for bad in ("5", 0, -1, True):
+    with tempfile.TemporaryDirectory() as d:
+        args = setup(d, [item("n1", "2026-11-30")], dict(GRANT, max_per_digest=bad))
+        SENT.clear()
+        rc = digest.main(args + ["--today", "2026-11-30"])
+        check("10h invalid max_per_digest %r fails closed, sends nothing" % (bad,),
+              SENT == [] and "max_per_digest-invalid" in (Path(d) / "beat").read_text())
+
 # 8. repo hygiene: no personal address in the code
 src = (Path(__file__).resolve().parent / "digest.py").read_text()
 check("8 no gmail address in code", "@gmail.com" not in src)

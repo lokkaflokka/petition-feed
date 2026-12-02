@@ -17,8 +17,10 @@ Config (default ~/.config/petition-feed/digest.json, absent = stage only):
     "sender": "gmail-hub",             # the only sender implemented
     "send_ok": true,                   # the owner's standing OK; false = stage
     "granted": "2026-12-01 (who, how)", # provenance, free text
-    "backlog_per_digest": 0            # >0: also include up to N petitions that were
-  }                                    # already open but never sent ("new to her")
+    "backlog_per_digest": 0,           # >0: also include up to N petitions that were
+                                       # already open but never sent ("new to her")
+    "max_per_digest": 5                # optional hard cap on petitions per email: new
+  }                                    # first, backlog fills the rest; overflow waits
 A digest goes out only when it has something: no new items and no unsent
 backlog (or backlog_per_digest 0), no email. Measured 11/21 to 11/30: the five
 sources added 1 genuinely new item in 9 days, so strict new-only sends rarely.
@@ -239,16 +241,22 @@ def _clip(text, n=220):
     return cut.rstrip() + " ..."
 
 
-def render(items, today, extra=()):
-    """Shows items[:MAX_ITEMS] and every extra. The caller must advance the
-    cursor past exactly those, never past the overflow."""
-    shown, more = items[:MAX_ITEMS], len(items) - MAX_ITEMS
+def render(items, today, extra=(), cap=MAX_ITEMS, last_sent=None):
+    """Shows items[:cap] and every extra. The caller must advance the
+    cursor past exactly those, never past the overflow. The new-items heading
+    names the date of the previous email when there was one (S1204: it used to
+    print the date of THIS email, and said "since the last email" on the first)."""
+    shown, more = items[:cap], len(items) - cap
     rows_h, rows_t = _rows(shown)
     xh, xt = _rows(list(extra))
     secs_h, secs_t = [], []
     if rows_h:
-        secs_h.append(_section(f"New since the last email ({today.strftime('%b %-d')})", rows_h))
-        secs_t.append(f"New since the last email ({today.strftime('%b %-d')}):\n\n" + "\n".join(rows_t) + "\n")
+        try:
+            head = f"New since the last email ({date.fromisoformat(last_sent).strftime('%b %-d')})"
+        except (TypeError, ValueError):
+            head = "Newly posted"
+        secs_h.append(_section(head, rows_h))
+        secs_t.append(f"{head}:\n\n" + "\n".join(rows_t) + "\n")
     if xh:
         lead = "Also open, not sent to you before" if rows_h else "Open now, not sent to you before"
         secs_h.append(_section(lead, xh))
@@ -455,7 +463,15 @@ def sendable(cfg):
         return False, "cadence-invalid"
     if cfg.get("cadence", "weekly") == "weekly" and cfg.get("weekday", "Sun") not in WEEKDAYS:
         return False, f"weekday-invalid:{cfg.get('weekday')}"
+    if "max_per_digest" in cfg and _cap(cfg) is None:
+        return False, f"max_per_digest-invalid:{cfg.get('max_per_digest')}"
     return True, ""
+
+
+def _cap(cfg):
+    """The configured per-email cap (a positive int), or None when absent or invalid."""
+    v = (cfg or {}).get("max_per_digest")
+    return v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else None
 
 
 VALID = ("Valid: to = an address; sender = gmail-hub; cadence = daily or weekly; "
@@ -671,6 +687,10 @@ def _digest(a, today, cur_p, led_p, beat, done):
         n_back = int((cfg or {}).get("backlog_per_digest", 0))
     except (TypeError, ValueError):
         n_back = 0
+    cap = _cap(cfg)
+    cap_new = MAX_ITEMS if cap is None else min(MAX_ITEMS, cap)
+    if cap is not None:  # S1204: new first, the backlog only fills what the cap leaves
+        n_back = max(0, min(n_back, cap - min(len(fresh), cap_new)))
     extra = backlog(items, cursor, n_back)
     ok, why = sendable(cfg)
     if not ok and not a.no_send and isinstance(cfg, dict) and cfg.get("send_ok") is True:
@@ -706,9 +726,9 @@ def _digest(a, today, cur_p, led_p, beat, done):
         beat("success", f"mode=not-due pending={len(fresh)} cadence={cfg.get('cadence')}")
         return done(0, "not-due", new=len(fresh))
 
-    # the email shows fresh[:MAX_ITEMS] and every extra; the rest wait for the next digest
-    shown, deferred = fresh[:MAX_ITEMS], max(0, len(fresh) - MAX_ITEMS)
-    subj, body_h, body_t = render(fresh, today, extra)
+    # the email shows fresh[:cap_new] and every extra; the rest wait for the next digest
+    shown, deferred = fresh[:cap_new], max(0, len(fresh) - cap_new)
+    subj, body_h, body_t = render(fresh, today, extra, cap=cap_new, last_sent=cursor.get("last_sent"))
     urls, burls = [v["url"] for v in shown], [v["url"] for v in extra]
     out = Path(a.outbox)
     out.mkdir(parents=True, exist_ok=True)
