@@ -12,10 +12,22 @@
    "title": "End cruel glue traps",
    "url": "https://action.humaneworld.org/page/192654/action/1"
   },
+  "https://action.humaneworld.org/page/204664/action/1": {
+   "cause": "Animals",
+   "first_seen": "2026-12-02",
+   "listed": true,
+   "nj": false,
+   "posted": null,
+   "source": "Humane World for Animals",
+   "source_key": "humane",
+   "summary": "Pigs are intelligent, sentient animals capable of suffering and deserving of thoughtful and humane treatment.",
+   "title": "Cruel gassing of pigs",
+   "url": "https://action.humaneworld.org/page/204664/action/1"
+  },
   "https://action.nrdc.org/letter/3928-tell-epa-replace-every-lead-pipe-041025": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": "2025-04-10",
    "source": "NRDC",
@@ -27,7 +39,7 @@
   "https://action.nrdc.org/letter/3970-public-lands-042525": {
    "cause": "Environment",
    "first_seen": "2026-11-24",
-   "listed": false,
+   "listed": true,
    "nj": false,
    "posted": "2025-04-25",
    "source": "NRDC",
@@ -638,7 +650,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "42 days left",
+   "note": "41 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -664,7 +676,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "17 days left",
+   "note": "16 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -716,7 +728,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "9 days left",
+   "note": "8 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -768,7 +780,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "14 days left",
+   "note": "13 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1278,7 +1290,7 @@
   "https://secure.humaneworld.org/page/190129/action/1": {
    "cause": "Animals",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": null,
    "source": "Humane World for Animals",
@@ -1367,5 +1379,5 @@
   "humane": 11,
   "nrdc": 17
  },
- "updated": "2026-12-01"
+ "updated": "2026-12-02"
 }
