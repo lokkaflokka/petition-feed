@@ -62,7 +62,10 @@ def main():
         drc = run(sys.executable, "digest.py").returncode
     except Exception as e:  # a hang or a missing interpreter must not undo the page beat
         drc = type(e).__name__
-    beat(status, f"{info} digest_rc={drc}")
+    try:
+        beat(status, f"{info} digest_rc={drc}")
+    except OSError:
+        pass  # the first beat above already recorded the page result
     return 0 if b.returncode == 0 else 2
 
 
