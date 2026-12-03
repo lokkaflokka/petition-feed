@@ -27,7 +27,7 @@
   "https://action.nrdc.org/letter/3928-tell-epa-replace-every-lead-pipe-041025": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": false,
+   "listed": true,
    "nj": false,
    "posted": "2025-04-10",
    "source": "NRDC",
@@ -39,7 +39,7 @@
   "https://action.nrdc.org/letter/3970-public-lands-042525": {
    "cause": "Environment",
    "first_seen": "2026-11-24",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": "2025-04-25",
    "source": "NRDC",
@@ -401,7 +401,7 @@
   "https://earthjustice.org/action/baaja-will-fast-track-the-dirty-data-center-buildout": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "note": null,
    "posted": null,
@@ -427,7 +427,7 @@
   "https://earthjustice.org/action/call-congress-reject-the-senate-permitting-bill": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "note": null,
    "posted": null,
@@ -650,7 +650,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "41 days left",
+   "note": "40 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -676,7 +676,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "16 days left",
+   "note": "15 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -728,7 +728,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "8 days left",
+   "note": "7 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -780,7 +780,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "13 days left",
+   "note": "12 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1375,9 +1375,9 @@
  "sources": {
   "aldf": 11,
   "aspca": 21,
-  "earth": 50,
-  "humane": 11,
+  "earth": 48,
+  "humane": 12,
   "nrdc": 17
  },
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 }
