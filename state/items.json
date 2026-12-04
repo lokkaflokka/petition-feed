@@ -27,7 +27,7 @@
   "https://action.nrdc.org/letter/3928-tell-epa-replace-every-lead-pipe-041025": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": "2025-04-10",
    "source": "NRDC",
@@ -650,7 +650,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "40 days left",
+   "note": "38 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -676,7 +676,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "15 days left",
+   "note": "13 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -728,7 +728,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "7 days left",
+   "note": "5 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -780,7 +780,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "12 days left",
+   "note": "10 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -878,6 +878,19 @@
    "summary": "",
    "title": "Tell EPA to ban the toxic herbicide paraquat now",
    "url": "https://earthjustice.org/action/tell-epa-to-ban-the-toxic-herbicide-paraquat-now"
+  },
+  "https://earthjustice.org/action/tell-the-epa-to-uphold-methane-standards": {
+   "cause": "Environment",
+   "first_seen": "2026-12-04",
+   "listed": true,
+   "nj": false,
+   "note": "12 days left",
+   "posted": null,
+   "source": "Earthjustice",
+   "source_key": "earth",
+   "summary": "",
+   "title": "Tell the EPA to uphold methane standards",
+   "url": "https://earthjustice.org/action/tell-the-epa-to-uphold-methane-standards"
   },
   "https://earthjustice.org/action/tell-the-trump-administration-keep-our-highways-safe-from-hazardous-materials": {
    "cause": "Environment",
@@ -1375,9 +1388,9 @@
  "sources": {
   "aldf": 11,
   "aspca": 21,
-  "earth": 48,
+  "earth": 49,
   "humane": 12,
-  "nrdc": 17
+  "nrdc": 16
  },
- "updated": "2026-12-03"
+ "updated": "2026-12-04"
 }
