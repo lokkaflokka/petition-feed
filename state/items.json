@@ -650,7 +650,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "38 days left",
+   "note": "37 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -676,7 +676,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "13 days left",
+   "note": "12 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -728,7 +728,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "5 days left",
+   "note": "4 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -780,7 +780,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "10 days left",
+   "note": "9 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -884,7 +884,7 @@
    "first_seen": "2026-12-04",
    "listed": true,
    "nj": false,
-   "note": "12 days left",
+   "note": "11 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1320,8 +1320,8 @@
    "posted": null,
    "source": "Humane World for Animals",
    "source_key": "humane",
-   "summary": "Whales already face multiple threats in the ocean from entanglement in fishing gear and ship strikes, pollution and climate change.",
-   "title": "Ban whale hunting",
+   "summary": "Whales already face multiple threats in the ocean. Help end gruesome whale hunting in Iceland.",
+   "title": "Ban whale hunting in Iceland",
    "url": "https://secure.humaneworld.org/page/190835/action/1"
   },
   "https://secure.humaneworld.org/page/192484/action/1/": {
@@ -1389,8 +1389,8 @@
   "aldf": 11,
   "aspca": 21,
   "earth": 49,
-  "humane": 12,
+  "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-04"
+ "updated": "2026-12-05"
 }
