@@ -650,7 +650,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "37 days left",
+   "note": "35 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -676,7 +676,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "12 days left",
+   "note": "10 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -728,7 +728,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "4 days left",
+   "note": "2 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -780,7 +780,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "9 days left",
+   "note": "7 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -884,7 +884,7 @@
    "first_seen": "2026-12-04",
    "listed": true,
    "nj": false,
-   "note": "11 days left",
+   "note": "9 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1392,5 +1392,5 @@
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-06"
+ "updated": "2026-12-07"
 }
