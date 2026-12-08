@@ -351,7 +351,7 @@
   "https://aldf.org/article/tell-congress-oppose-the-house-farm-bill/": {
    "cause": "Animals",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": null,
    "source": "Animal Legal Defense Fund",
@@ -359,6 +359,18 @@
    "summary": "Take action to oppose the House Farm Bill due to multiple provisions that are dangerous for animals and undermine states\u2019 ability to pass animal protection laws.",
    "title": "Tell Your Senators to Reject the House Farm Bill",
    "url": "https://aldf.org/article/tell-congress-oppose-the-house-farm-bill/"
+  },
+  "https://aldf.org/article/u-s-residents-urge-your-legislators-to-support-the-captive-primate-safety-act/": {
+   "cause": "Animals",
+   "first_seen": "2026-12-08",
+   "listed": true,
+   "nj": false,
+   "posted": null,
+   "source": "Animal Legal Defense Fund",
+   "source_key": "aldf",
+   "summary": "Urge Congress to support the Captive Primate Safety Act the private possession of apes, monkeys, and other nonhuman primates by prohibiting the private ownership and the breeding, sale, or transport of these animals for the cruel \u201cpet\u201d trade.",
+   "title": "Urgent: Ask Your Legislators to Support the Captive Primate Safety Act",
+   "url": "https://aldf.org/article/u-s-residents-urge-your-legislators-to-support-the-captive-primate-safety-act/"
   },
   "https://aldf.org/article/urge-your-u-s-representative-to-support-the-safeguarding-endangered-species-act/": {
    "cause": "Animals",
@@ -1392,5 +1404,5 @@
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }
