@@ -662,7 +662,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "33 days left",
+   "note": "31 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -688,7 +688,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "8 days left",
+   "note": "6 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -805,7 +805,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "5 days left",
+   "note": "3 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -909,7 +909,7 @@
    "first_seen": "2026-12-04",
    "listed": true,
    "nj": false,
-   "note": "9 days left",
+   "note": "7 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1033,6 +1033,19 @@
    "summary": "",
    "title": "Tell Congress to reject efforts to clear-cut our forests",
    "url": "https://earthjustice.org/action/this-bill-will-mean-more-logging-of-ours-forests-and-less-protections-for-endangered-species"
+  },
+  "https://earthjustice.org/action/toxic-forever-chemicals-dont-belong-in-your-tap-water": {
+   "cause": "Environment",
+   "first_seen": "2026-12-12",
+   "listed": true,
+   "nj": false,
+   "note": "8 days left",
+   "posted": null,
+   "source": "Earthjustice",
+   "source_key": "earth",
+   "summary": "",
+   "title": "Toxic forever chemicals don't belong in your tap water",
+   "url": "https://earthjustice.org/action/toxic-forever-chemicals-dont-belong-in-your-tap-water"
   },
   "https://earthjustice.org/action/we-refuse-to-let-polluters-and-their-allies-define-our-futures": {
    "cause": "Environment",
@@ -1413,9 +1426,9 @@
  "sources": {
   "aldf": 11,
   "aspca": 21,
-  "earth": 49,
+  "earth": 50,
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-11"
+ "updated": "2026-12-12"
 }
