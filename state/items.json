@@ -662,7 +662,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "27 days left",
+   "note": "26 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -688,7 +688,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "2 days left",
+   "note": "1 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -909,7 +909,7 @@
    "first_seen": "2026-12-04",
    "listed": true,
    "nj": false,
-   "note": "3 days left",
+   "note": "2 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1430,5 +1430,5 @@
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }
