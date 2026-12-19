@@ -907,7 +907,7 @@
   "https://earthjustice.org/action/tell-the-epa-to-uphold-methane-standards": {
    "cause": "Environment",
    "first_seen": "2026-12-04",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "note": null,
    "posted": null,
@@ -1089,7 +1089,7 @@
   "https://secure.aspca.org/action/farm-bill": {
    "cause": "Animals",
    "first_seen": "baseline",
-   "listed": true,
+   "listed": false,
    "nj": false,
    "posted": "2022-11-02",
    "source": "ASPCA",
@@ -1118,7 +1118,7 @@
    "posted": "2025-04-09",
    "source": "ASPCA",
    "source_key": "aspca",
-   "summary": "Don't let state and local animal-protection laws be taken away by TWO bills!",
+   "summary": "Check the status of bills that threaten to take away state and local animal-protection laws.",
    "title": "Food Security and Farm Protection Act and Save Our Bacon Act",
    "url": "https://secure.aspca.org/action/fsfp-act"
   },
@@ -1425,10 +1425,10 @@
  },
  "sources": {
   "aldf": 11,
-  "aspca": 21,
-  "earth": 48,
+  "aspca": 19,
+  "earth": 47,
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }
