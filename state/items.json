@@ -400,9 +400,9 @@
   "https://earthjustice.org/action/ancient-trees-are-on-the-chopping-block": {
    "cause": "Environment",
    "first_seen": "baseline",
-   "listed": false,
+   "listed": true,
    "nj": false,
-   "note": "4 days left",
+   "note": null,
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -662,7 +662,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "21 days left",
+   "note": "19 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -721,6 +721,19 @@
    "summary": "",
    "title": "Protect American bison\u2019s right to graze on public lands",
    "url": "https://earthjustice.org/action/protect-american-bisons-right-to-graze-on-public-lands"
+  },
+  "https://earthjustice.org/action/protect-bears-ears-and-grand-staircase-escalante-national-monuments": {
+   "cause": "Environment",
+   "first_seen": "2026-12-23",
+   "listed": true,
+   "nj": false,
+   "note": "43 days left",
+   "posted": null,
+   "source": "Earthjustice",
+   "source_key": "earth",
+   "summary": "",
+   "title": "Protect Bears Ears and Grand Staircase-Escalante national monuments",
+   "url": "https://earthjustice.org/action/protect-bears-ears-and-grand-staircase-escalante-national-monuments"
   },
   "https://earthjustice.org/action/protect-forests-from-massive-expansion-of-logging": {
    "cause": "Environment",
@@ -1426,9 +1439,9 @@
  "sources": {
   "aldf": 11,
   "aspca": 19,
-  "earth": 47,
+  "earth": 49,
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }
