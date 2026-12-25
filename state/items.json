@@ -662,7 +662,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "19 days left",
+   "note": "18 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -727,7 +727,7 @@
    "first_seen": "2026-12-23",
    "listed": true,
    "nj": false,
-   "note": "43 days left",
+   "note": "42 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1216,7 +1216,7 @@
    "source": "ASPCA",
    "source_key": "aspca",
    "summary": "",
-   "title": "New York: Help prevent families from having to choose between their home and the pets they love: Urge Gov. Hochul to sign this bill into law!",
+   "title": "New York: Check the status of a bill that would help prevent families from having to choose between their home and the pets they love.",
    "url": "https://secure.aspca.org/action/ny-insurance"
   },
   "https://secure.aspca.org/action/past-act": {
@@ -1443,5 +1443,5 @@
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }
