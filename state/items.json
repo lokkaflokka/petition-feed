@@ -662,7 +662,7 @@
    "first_seen": "baseline",
    "listed": true,
    "nj": false,
-   "note": "18 days left",
+   "note": "10 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -727,7 +727,7 @@
    "first_seen": "2026-12-23",
    "listed": true,
    "nj": false,
-   "note": "42 days left",
+   "note": "34 days left",
    "posted": null,
    "source": "Earthjustice",
    "source_key": "earth",
@@ -1443,5 +1443,5 @@
   "humane": 11,
   "nrdc": 16
  },
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
